@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>accounts library</title>
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #3b2f80, #ff6ec4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .signup-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      padding: 40px 60px 50px 30px;
+      width: 320px;
+      color: #fff;
+      text-align: center;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .signup-container h2 {
+      margin-bottom: 30px;
+      font-size: 26px;
+      letter-spacing: 2px;
+    }
+
+    .signup-container input[type="email"],
+    .signup-container input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0 20px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .signup-container input[type="email"]::placeholder,
+    .signup-container input[type="password"]::placeholder {
+      color: #e0dfe5;
+    }
+
+    .signup-container input:focus {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .signup-container button {
+      width: 100%;
+      padding: 12px;
+      margin-left: 1em;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #ff4ecd, #6b73ff);
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+     
+    }
+
+    .signup-container button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(255, 110, 196, 0.5);
+    }
+
+  </style>
+
+</head>
+<body>
