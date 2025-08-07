@@ -103,3 +103,27 @@ def delete_post(request, post_id):
     messages.success(request, "Post deleted successfully.")
     return redirect('accounts:home')
 
+
+
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from .models import Post
+
+@login_required
+def editpost(request, post_id):
+    post = get_object_or_404(Post, id=post_id, user=request.user)
+
+    if request.method == 'POST':
+        # Get new description and photo (if provided)
+        new_description = request.POST.get('description')
+        new_photo = request.FILES.get('photo')
+
+        # Update the post fields
+        post.description = new_description or post.description
+        if new_photo:
+            post.photo = new_photo
+
+        post.save()
+
+        # Redirect back to home page after saving
+        return redirect('accounts:home')

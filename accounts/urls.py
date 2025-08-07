@@ -9,6 +9,8 @@ urlpatterns = [
     path('logout/', Logout.as_view(), name='logout'),
     path('',home.as_view(), name='home'),  # homepage
     path('delete-post/<int:post_id>/', delete_post, name='delete_post'),
+    path('edit/<int:post_id>/', editpost, name='editpost'),
+
     
 
 

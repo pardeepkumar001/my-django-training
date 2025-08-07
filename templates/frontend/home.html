@@ -101,13 +101,13 @@
 
     .EDIT {
       background-color: #007bff;
-       border: none;
+      border: none;
       color: white;
       padding: 8px 16px;
       font-size: 14px;
       border-radius: 4px;
       cursor: pointer;
-
+      margin-top: 10px;
     }
 
     .dlt{
@@ -115,10 +115,6 @@
       align-items: center;
       left: 1em;
     }
-
-
-
-
   </style>
 </head>
 <body>
@@ -157,16 +153,28 @@
       <p>{{ post.description }}</p>
 
       {% if post.user == request.user %}
-      
+        <!-- Delete Button -->
         <form method="POST" action="{% url 'accounts:delete_post' post.id %}" onsubmit="return confirm('Are you sure you want to delete this post?');">
           {% csrf_token %}
-          <!-- delete setting -->
           <button type="submit">DELETE>></button>
-
-          <!-- edit setting -->
-          <button class="EDIT" type="button">EDIT>></button>
         </form>
-         
+
+        <!-- Edit Button -->
+        <button class="EDIT" type="button" onclick="toggleEditForm({{ post.id }})">EDIT>></button>
+
+        <!-- Hidden Edit Form -->
+        <div id="edit-form-{{ post.id }}" style="display: none; margin-top: 15px;">
+          <form method="POST" enctype="multipart/form-data" action="{% url 'accounts:editpost' post.id %}">
+            {% csrf_token %}
+            <label for="photo-{{ post.id }}">Change Photo:</label>
+            <input type="file" name="photo" id="photo-{{ post.id }}">
+
+            <label for="description-{{ post.id }}">Edit Description:</label>
+            <textarea name="description" id="description-{{ post.id }}">{{ post.description }}</textarea>
+
+            <button type="submit">Save Changes</button>
+            <button type="button" onclick="toggleEditForm({{ post.id }})">Cancel</button>
+          </form>
         </div>
       {% endif %}
     </div>
@@ -174,13 +182,19 @@
     <p>No posts yet.</p>
   {% endfor %}
 
-
-  
-
-
-  
-
 </div>
+
+<!-- Toggle Edit Form Script -->
+<script>
+  function toggleEditForm(postId) {
+    const form = document.getElementById(`edit-form-${postId}`);
+    if (form.style.display === 'none' || form.style.display === '') {
+      form.style.display = 'block';
+    } else {
+      form.style.display = 'none';
+    }
+  }
+</script>
 
 </body>
 </html>
